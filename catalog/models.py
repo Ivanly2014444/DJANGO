@@ -20,6 +20,7 @@ class Product(models.Model):
     img = models.ImageField(
         upload_to="catalog/image", verbose_name="Изображение", blank=True, null=True
     )
+    is_active = models.BooleanField(default=True, verbose_name="В наличии")
     category = models.ForeignKey(
         Category,
         on_delete=models.CASCADE,
