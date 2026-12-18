@@ -11,9 +11,23 @@
                     <ul class="list-unstyled">
                         <li><a href="{% url 'catalog:products_list' %}" class="text-white">Каталог товаров</a></li>
                         <li><a href="{% url 'blog:blog_list' %}" class="text-white">Блог</a></li>
-                        <li><a href="{% url 'catalog:product_create' %}" class="text-white">Добавить товар</a></li>
+                         {% if user.is_authenticated %}
+                            <li><a href="{% url 'catalog:product_create' %}" class="text-white">Добавить товар</a></li>
+                        {% endif %}
                         <li><a href="{% url 'catalog:contact' %}" class="text-white">Контакты</a></li>
                         <li><a href="/admin/" class="text-white">Админ-панель</a></li>
+                        {% if user.is_authenticated %}
+                            <li class="text-body-secondary mt-2">{{ user.email }}</li>
+                            <li>
+                                <form method="post" action="{% url 'users:logout' %}" class="d-inline">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-link text-white p-0 text-decoration-underline">Выйти</button>
+                                </form>
+                            </li>
+                        {% else %}
+                            <li class="mt-2"><a href="{% url 'users:login' %}" class="text-white">Войти</a></li>
+                            <li><a href="{% url 'users:register' %}" class="text-white">Регистрация</a></li>
+                        {% endif %}
                     </ul>
                 </div>
             </div>
